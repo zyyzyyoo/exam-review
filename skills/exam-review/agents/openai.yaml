@@ -1,0 +1,4 @@
+interface:
+  display_name: "期末复习"
+  short_description: "区分跨科总主控、课程主控和章节侧边对话，管理两轮复习与笔记交接"
+  default_prompt: "请用 $exam-review 先识别当前复习角色，读取已有记录，按职责继续。课程主控完成交接后停止。"
