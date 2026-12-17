@@ -1,0 +1,34 @@
+filters:
+  and:
+    - 'note["课程"] == "{{COURSE}}"'
+    - 'note["类别"] == "考点"'
+views:
+  - type: table
+    name: 全部考点
+    order:
+      - file.name
+      - 章节
+      - 优先级
+      - 备课
+      - 一轮
+      - 二轮
+      - 掌握
+  - type: table
+    name: 待巩固
+    filters:
+      and:
+        - 'note["掌握"] != "独立掌握"'
+        - 'note["掌握"] != "稳定掌握"'
+    order:
+      - file.name
+      - 章节
+      - 掌握
+  - type: table
+    name: 待精备
+    filters:
+      and:
+        - 'note["备课"] != "已精备"'
+    order:
+      - file.name
+      - 章节
+      - 备课
